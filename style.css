@@ -1,67 +1,563 @@
 @font-face {
-    font-family: "variable-font";
-    src: url(variable-font.ttf);
+    font-family: "Roboto Flex";
+    src: url("variable-font.ttf") format("truetype");
+    font-weight: 100 1000;
+    font-stretch: 25% 151%;
+    font-display: swap;
 }
 
+:root {
+    color-scheme: light;
+    --paper: #fff;
+    --ink: #000;
+    --blue: #253bbb;
+}
 
-*{
-    padding: 0;
-    margin: 0;
+* {
     box-sizing: border-box;
+    font-family: inherit;
+}
+
+html,
+body {
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
+    font-family: "Roboto Flex";
 }
 
 body {
-     background: rgb(252, 221, 233);
+    background: var(--paper);
+    color: var(--ink);
 }
 
-#container{
-    font-family: "variable-font";
-    color: white;
-    width: 100vw;
-    padding: 20px;
-    font-size: 10px;
-
-    font-variation-settings: "wght" 400;
-    font-variation-settings: "wdth" 200;
-
+.artboard {
+    position: relative;
+    min-height: 100svh;
+    overflow: clip;
+    background-color: var(--paper);
 }
 
+.essay-heading {
+    display: flex;
+    min-height: 100svh;
+    padding: clamp(24px, 5vw, 84px);
+    flex-direction: column;
+    justify-content: space-between;
+}
 
+.essay-heading__eyebrow,
+.essay-heading__hint {
+    margin: 0;
+    color: #000;
+    font-size: 13px;
+    line-height: 1.5;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
 
+.essay-heading h1 {
+    display: flex;
+    width: 100%;
+    height: min(78svh, 980px);
+    margin: 0;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    color: #000;
+    font-size: clamp(100px, 27vw, 600px);
+    font-weight: 800;
+    font-variation-settings: "wght" 800, "wdth" 151;
+    line-height: 0.68;
+    white-space: nowrap;
+}
 
+.essay-heading__word {
+    display: inline-flex;
+    gap: 0;
+    width: fit-content;
+    transition: transform 650ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
 
+.essay-heading__word + .essay-heading__word {
+    align-self: flex-end;
+    margin-left: 0;
+}
 
-
-
-
-
-
-span{
-    color: red;
+.essay-heading__letter {
     display: inline-block;
-    margin: 0 0.2em;
-   /* animation: myFavAnimation 2s infinite alternate; */
-
-    font-variation-settings: "wght" 300, "wdth" 25;
-      transition: 0.6s;
+    margin-right: -0.075em;
+    font-weight: 800;
+    font-variation-settings: "wght" 800, "wdth" 151;
+    transform-origin: center top;
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .essay-heading h1:hover .essay-heading__word:first-child {
+        transform: translate(5vw, 34%);
+    }
 
+    .essay-heading h1:hover .essay-heading__word:last-child {
+        transform: translate(-8vw, -60%);
+    }
 
-
-/* span:hover{
-    font-variation-settings: "wght" 600, "wdth" 151 !important; 
+    .essay-heading h1:hover .essay-heading__letter {
+        animation: title-letter-drop 900ms cubic-bezier(0.2, 0.75, 0.35, 1) calc(var(--letter-index) * 55ms) both;
+    }
 }
 
-#container span:nth-child(2n+1) {
-    animation-delay: 05s; 
+.artboard__content {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(36px, 7vw, 112px) clamp(14px, 2vw, 32px);
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 5vw 5vw 14vw;
 }
 
-@keyframes myFavAnimation {
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(28px, 5vw, 72px) clamp(12px, 2vw, 28px);
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 0 5vw 14vw;
+}
+
+.photo-gallery__heading {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: clamp(24px, 5vw, 64px);
+    font-weight: 500;
+    font-variation-settings: "wght" 500, "wdth" 90;
+}
+
+.photo-gallery__item {
+    position: relative;
+    grid-column: span 3;
+    min-width: 0;
+    margin: 0;
+}
+
+.photo-gallery__item:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 4px;
+}
+
+.photo-gallery__item:nth-child(5n + 2) {
+    grid-column: span 4;
+    margin-top: 5vw;
+}
+
+.photo-gallery__item:nth-child(5n + 3) {
+    grid-column: span 3;
+    margin-top: 2vw;
+}
+
+.photo-gallery__item:nth-child(5n + 4) {
+    grid-column: span 5;
+    margin-top: 7vw;
+}
+
+.photo-gallery__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: clamp(180px, 48vw, 640px);
+    object-fit: contain;
+}
+
+.photo-gallery__item.is-full-bleed {
+    z-index: 1001;
+}
+
+.photo-gallery__item.is-full-bleed .photo-gallery__image {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100svh;
+    max-height: none;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.essay-fragment {
+    position: relative;
+    min-width: 0;
+    display: grid;
+    grid-column: var(--grid-start) / span var(--grid-span);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(12px, 2vw, 28px);
+}
+
+.essay-fragment--with-image {
+    grid-template-columns: minmax(0, 1fr) minmax(120px, 28%);
+}
+
+.essay-fragment:nth-child(4n + 1) {
+    margin-top: clamp(0px, 5vw, 72px);
+}
+
+.essay-fragment:nth-child(4n + 3) {
+    margin-top: clamp(0px, 3vw, 44px);
+}
+
+.essay-fragment__text {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(19px, 2.05vw, 34px);
+    font-weight: 430;
+    font-stretch: 92%;
+    font-variation-settings: "wght" 430, "wdth" 92;
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+}
+
+.essay-keyword {
+    display: inline-block;
+    color: #000;
+    white-space: nowrap;
+}
+
+.essay-keyword:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+}
+
+.essay-keyword__letter {
+    display: inline-block;
+    font-size: 1.2em;
+    font-weight: 400;
+    font-variation-settings: "wght" 100, "wdth" 25;
+    line-height: 0.9;
+    transform-origin: center bottom;
+    animation: keyword-shift 4.8s ease-in-out calc(var(--letter-index) * -0.16s) infinite alternate;
+}
+
+.essay-keyword--authentizitaet .essay-keyword__letter {
+    animation: keyword-staccato 2.2s steps(1, end) calc(var(--letter-index) * -0.12s) infinite;
+}
+
+.essay-keyword--nostalgie .essay-keyword__letter {
+    animation: keyword-wide 4.4s cubic-bezier(0.76, 0, 0.24, 1) calc(var(--letter-index) * -0.13s) infinite alternate;
+}
+
+.essay-keyword--gen-z .essay-keyword__letter {
+    animation: keyword-snap 2.8s steps(4, jump-none) calc(var(--letter-index) * -0.11s) infinite alternate;
+}
+
+@keyframes keyword-shift {
     0% {
         font-variation-settings: "wght" 100, "wdth" 25;
+        transform: translateY(0) scale(1, 1);
     }
-    50%{
-        font-variation-settings: "wght" 100, "wdth" 151;
+
+    48% {
+        font-variation-settings: "wght" 1000, "wdth" 151;
+        transform: translateY(-0.1em) scale(1.08, 0.94);
     }
-} */
+
+    100% {
+        font-variation-settings: "wght" 430, "wdth" 75;
+        transform: translateY(0.04em) scale(0.96, 1.08);
+    }
+}
+
+@keyframes keyword-staccato {
+    0% {
+        font-variation-settings: "wght" 180, "wdth" 35;
+        transform: translateY(0.1em) scaleY(0.78);
+    }
+
+    28% {
+        font-variation-settings: "wght" 850, "wdth" 55;
+        transform: translateY(-0.14em) scaleY(1.32);
+    }
+
+    56% {
+        font-variation-settings: "wght" 300, "wdth" 125;
+        transform: translateY(0.06em) scaleY(0.9);
+    }
+
+    100% {
+        font-variation-settings: "wght" 950, "wdth" 40;
+        transform: translateY(-0.06em) scaleY(1.08);
+    }
+}
+
+@keyframes keyword-wide {
+    0% {
+        font-variation-settings: "wght" 150, "wdth" 25;
+        transform: translateY(0.05em) scaleX(0.7);
+    }
+
+    55% {
+        font-variation-settings: "wght" 950, "wdth" 145;
+        transform: translateY(-0.08em) scaleX(1.22);
+    }
+
+    100% {
+        font-variation-settings: "wght" 300, "wdth" 50;
+        transform: translateY(0.02em) scaleX(0.82);
+    }
+}
+
+@keyframes keyword-snap {
+    0% {
+        font-variation-settings: "wght" 180, "wdth" 30;
+        transform: translateY(0.12em) scaleY(0.78);
+    }
+
+    50% {
+        font-variation-settings: "wght" 1000, "wdth" 151;
+        transform: translateY(-0.14em) scaleY(1.3);
+    }
+
+    100% {
+        font-variation-settings: "wght" 420, "wdth" 65;
+        transform: translateY(0) scaleY(0.92);
+    }
+}
+
+.essay-real {
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    display: grid;
+    overflow: hidden;
+    place-items: center;
+    background: transparent;
+    color: #000;
+    pointer-events: none;
+}
+
+.essay-real[hidden] {
+    display: none;
+}
+
+.essay-real__word {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    justify-content: center;
+    font-size: min(62vw, 86vh);
+    font-weight: 800;
+    font-variation-settings: "wght" 800, "wdth" 151;
+    letter-spacing: -0.075em;
+    line-height: 0.72;
+    white-space: nowrap;
+    animation: real-balloon-inflate 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.essay-real--nostalgie .essay-real__word {
+    font-size: min(42vw, 68vh);
+}
+
+.essay-real__letter {
+    display: inline-block;
+    flex: none;
+    font-weight: 800;
+    font-variation-settings: "wght" 800, "wdth" 151;
+    margin-right: -0.06em;
+    animation: real-letter-extend 800ms cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--letter-index) * 35ms) both;
+}
+
+@keyframes real-letter-extend {
+    0% {
+        font-variation-settings: "wght" 500, "wdth" 25;
+    }
+
+    70% {
+        font-variation-settings: "wght" 1000, "wdth" 151;
+    }
+
+    100% {
+        font-variation-settings: "wght" 800, "wdth" 151;
+    }
+}
+
+@keyframes real-balloon-inflate {
+    0% {
+        opacity: 0;
+        font-variation-settings: "wght" 500, "wdth" 25;
+        transform: scale(0.08, 0.12);
+    }
+
+    58% {
+        opacity: 1;
+        font-variation-settings: "wght" 1000, "wdth" 151;
+        transform: scale(1.06, 1.12);
+    }
+
+    100% {
+        opacity: 1;
+        font-variation-settings: "wght" 800, "wdth" 151;
+        transform: scale(1);
+    }
+}
+
+@keyframes title-letter-drop {
+    0% {
+        font-variation-settings: "wght" 500, "wdth" 151;
+        transform: translateY(-110vh) rotate(-8deg);
+    }
+
+    78% {
+        font-variation-settings: "wght" 1000, "wdth" 151;
+        transform: translateY(0.035em) rotate(2deg);
+    }
+
+    100% {
+        font-variation-settings: "wght" 1000, "wdth" 151;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.essay-fragment__image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: clamp(160px, 38vw, 520px);
+    background: #fff;
+    object-fit: contain;
+    transition: opacity 180ms ease, visibility 180ms;
+}
+
+.essay-fragment:hover,
+.essay-fragment:focus-visible {
+    z-index: 1001;
+}
+
+.essay-fragment.is-full-bleed .essay-fragment__image {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100svh;
+    max-height: none;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    .artboard {
+        overflow: clip;
+    }
+
+    .essay-heading {
+        min-height: 56svh;
+        padding: 28px 20px;
+    }
+
+    .essay-heading h1 {
+        height: 44svh;
+        font-size: clamp(82px, 27vw, 170px);
+    }
+
+    .essay-heading__hint {
+        font-size: 11px;
+    }
+
+    .artboard__content {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 48px 12px;
+        padding: 12px 20px 72px;
+    }
+
+    .photo-gallery {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px 12px;
+        padding: 0 20px 72px;
+    }
+
+    .photo-gallery__item,
+    .photo-gallery__item:nth-child(5n + 2),
+    .photo-gallery__item:nth-child(5n + 3),
+    .photo-gallery__item:nth-child(5n + 4) {
+        grid-column: span 2;
+        margin-top: 0;
+    }
+
+    .photo-gallery__item:nth-child(4n + 2),
+    .photo-gallery__item:nth-child(4n + 3) {
+        margin-top: 24px;
+    }
+
+    .essay-fragment {
+        grid-column: 1 / -1;
+        margin-top: 0;
+    }
+
+    .essay-fragment:nth-child(4n + 2) {
+        grid-column: 1 / span 3;
+    }
+
+    .essay-fragment:nth-child(4n + 4) {
+        grid-column: 2 / -1;
+    }
+
+    .essay-fragment--with-image {
+        grid-template-columns: minmax(0, 1fr) minmax(84px, 25%);
+    }
+
+    .essay-fragment__text {
+        font-size: clamp(18px, 5vw, 24px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+
+    .essay-fragment,
+    .essay-heading__letter,
+    .essay-heading__word,
+    .essay-keyword__letter {
+        animation: none;
+        letter-spacing: normal;
+        font-variation-settings: "wght" 600, "wdth" 100;
+        transform: none;
+    }
+
+    .essay-fragment__text {
+        font-variation-settings: "wght" 430, "wdth" 92;
+    }
+
+    .essay-heading__letter {
+        font-variation-settings: "wght" 800, "wdth" 151;
+    }
+
+    .essay-real__word {
+        font-size: min(82vw, 65vh);
+        animation: none;
+        font-variation-settings: "wght" 800, "wdth" 151;
+    }
+
+    .essay-real--nostalgie .essay-real__word {
+        font-size: min(58vw, 54vh);
+    }
+
+    .essay-heading__word {
+        transition: none;
+    }
+
+    .essay-real__letter {
+        animation: none;
+        font-variation-settings: "wght" 800, "wdth" 151;
+    }
+
+    .essay-fragment__image {
+        transition-duration: 0.01ms;
+    }
+}
